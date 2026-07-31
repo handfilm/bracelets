@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAWX — Modular Hardware System · Bracelets &amp; The Edge Collection</title>
+<meta name="description" content="RAWX — modular leather and steel hardware, cut from our own bag-line offcuts. Bracelets, cuffs, and the Edge Collection: collarbone pieces and dual-point harnesses. Dhaka atelier.">
+
+<!-- Fonts: display (Bebas Neue) + utility/spec mono (DM Mono) — matches the RAWx brand type system -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header class="site-head">
+  <a href="#" class="wordmark">RAW<span class="wordmark-x">X</span></a>
+  <nav class="site-nav">
+    <a href="#grid" class="site-nav-link">Bracelets</a>
+    <a href="#restock" class="site-nav-link site-nav-link--new">New Drop<span class="nav-dot" aria-hidden="true"></span></a>
+    <a href="#edge" class="site-nav-link">Edge Collection</a>
+    <a href="#colorways" class="site-nav-link">Colorways</a>
+    <a href="#waitlist" class="site-nav-link">Waitlist</a>
+    <button type="button" class="site-nav-link site-nav-link--accent cart-trigger" id="cartTrigger" aria-haspopup="dialog" aria-controls="cartDrawer">
+      Cart (<span id="cartCount">0</span>)
+    </button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ============================================================
+       HERO — {% section 'bracelets-hero' %}
+       Liquid: {{ section.settings.hero_image }}, {{ section.settings.hero_title }}
+       ============================================================ -->
+  <section class="hero" data-category="hero">
+    <div class="hero-media">
+      <!-- {{ section.settings.hero_image | image_url: width: 1800 }} -->
+      <img src="assets/oring-studio.jpg" alt="RAWX O-Ring bracelet, steel and red patent leather, studio shot" class="hero-img">
+      <div class="hero-media-veil"></div>
+    </div>
+
+    <div class="hero-content">
+      <p class="eyebrow">// MODULAR HARDWARE SYSTEM — CUT FROM THE OFFCUT, DHAKA</p>
+      <h1 class="hero-title">
+        <!-- {{ section.settings.hero_title | default: 'BRACELETS' }} -->
+        BRAC<span class="hero-title-glyph">E</span>LETS
+      </h1>
+      <p class="hero-sub">Six hardware families, one connection system. Every strap starts as offcut from our own bag-line — nothing bought new, nothing generic. Steel and brass fittings, set by hand, built to be snapped apart and reassembled.</p>
+      <div class="hero-cta-row">
+        <a href="#grid" class="hero-cta">
+          <span>Browse the catalog</span>
+          <span class="hero-cta-arrow" aria-hidden="true">↓</span>
+        </a>
+        <a href="#edge" class="hero-cta hero-cta--ghost">
+          <span>See the Edge Collection</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-worn" aria-hidden="true">
+      <img src="assets/oring-worn-2.jpg" alt="" class="hero-worn-img">
+      <span class="hero-worn-tag">Ø38MM · STEEL O-RING</span>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TRUST / SPEC STRIP — static, no dynamic content
+       Reinforces the zero-waste sourcing story at the point where
+       a first-time visitor is deciding whether to keep scrolling.
+       ============================================================ -->
+  <section class="spec-strip" aria-label="Material and sourcing facts">
+    <div class="spec-item">
+      <span class="spec-num">00</span>
+      <h3 class="spec-title">Zero-Waste Cut</h3>
+      <p class="spec-body">Every strap is cut from leather offcut left over from our bag-line — material that would otherwise be scrapped.</p>
+    </div>
+    <div class="spec-item">
+      <span class="spec-num">01</span>
+      <h3 class="spec-title">Steel + Brass</h3>
+      <p class="spec-body">Hardware is set by hand — no cast alternatives, no glued rings.</p>
+    </div>
+    <div class="spec-item">
+      <span class="spec-num">02</span>
+      <h3 class="spec-title">Dhaka Atelier</h3>
+      <p class="spec-body">Built in the same studio that runs our leather goods line — one team, one floor.</p>
+    </div>
+    <div class="spec-item">
+      <span class="spec-num">03</span>
+      <h3 class="spec-title">One System</h3>
+      <p class="spec-body">Every O-ring, snap, and buckle across the line is cross-compatible. Mix families freely.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CATEGORY GRID — {% section 'bracelet-categories' %}
+       Liquid: {% for block in section.blocks %} ... {% endfor %}
+       Each .cat-card = one block (type: "category")
+       ============================================================ -->
+  <section class="cat-section" id="grid">
+    <div class="section-head">
+      <h2 class="section-title">The catalog</h2>
+      <p class="section-note">01 / SIX FAMILIES — sized by how much of the line each one carries</p>
+    </div>
+
+    <!-- Filter pills: client-side only, filters by data-material already
+         present on each .cat-card. No backend required; safe no-op if
+         JS fails to load (all cards stay visible). -->
+    <div class="filter-row" role="group" aria-label="Filter catalog by material">
+      <button type="button" class="filter-pill is-active" data-filter="all">All</button>
+      <button type="button" class="filter-pill" data-filter="leather-steel">Leather + Steel</button>
+      <button type="button" class="filter-pill" data-filter="leather-brass">Leather + Brass</button>
+      <button type="button" class="filter-pill" data-filter="leather">Leather</button>
+    </div>
+
+    <div class="cat-grid">
+
+      <!-- {% for block in section.blocks %} START category:o-ring -->
+      <article class="cat-card cat-card--large" data-category="o-ring" data-material="leather-steel" data-product-id="rawx-cuff-oring-001" data-name="O-Ring Cuff" data-price="78">
+        <div class="cat-card-media">
+          <img src="assets/oring-worn.jpg" alt="RAWX O-Ring leather cuff, worn stacked on wrist" class="cat-img cat-img--base">
+          <img src="assets/oring-studio.jpg" alt="" class="cat-img cat-img--hover" aria-hidden="true">
+        </div>
+        <div class="cat-card-frame"></div>
+        <div class="cat-card-body">
+          <span class="cat-index">01</span>
+          <h3 class="cat-name"><!-- {{ block.settings.title }} -->O-RING</h3>
+          <p class="cat-spec">Center steel ring · quick-buckle close · signature silhouette</p>
+          <div class="cat-card-foot">
+            <span class="cat-price">$78</span>
+            <button type="button" class="quick-add" data-action="add-to-cart">Add to cart</button>
+          </div>
+        </div>
+      </article>
+      <!-- END category:o-ring -->
+
+      <!-- START category:embossed -->
+      <article class="cat-card cat-card--tall" data-category="embossed" data-material="leather" data-product-id="rawx-cuff-embossed-005" data-name="Embossed Brutalis Cuff" data-price="86">
+        <div class="cat-card-media">
+          <img src="assets/embossed-stack.png" alt="RAWX embossed leather cuffs, three colorways stacked" class="cat-img cat-img--base">
+          <img src="assets/embossed-collection.jpg" alt="" class="cat-img cat-img--hover" aria-hidden="true">
+        </div>
+        <div class="cat-card-frame"></div>
+        <div class="cat-card-body">
+          <span class="cat-index">05</span>
+          <h3 class="cat-name">EMBOSSED</h3>
+          <p class="cat-spec">"RAWX BRUTALIS" deep-stamp · 5 colorways</p>
+          <div class="cat-card-foot">
+            <span class="cat-price">$86</span>
+            <button type="button" class="quick-add" data-action="add-to-cart">Add to cart</button>
+          </div>
+        </div>
+      </article>
+      <!-- END category:embossed -->
+
+      <!-- START category:buckle -->
+      <article class="cat-card cat-card--wide" data-category="buckle" data-material="leather-brass" data-product-id="rawx-cuff-buckle-003" data-name="Buckle Cuff" data-price="72">
+        <div class="cat-card-media">
+          <img src="assets/buckle-flatlay.jpg" alt="RAWX buckle cuff, burgundy leather with brass hardware" class="cat-img cat-img--base">
+          <img src="assets/buckle-macro.jpg" alt="" class="cat-img cat-img--hover" aria-hidden="true">
+        </div>
+        <div class="cat-card-frame"></div>
+        <div class="cat-card-body">
+          <span class="cat-index">03</span>
+          <h3 class="cat-name">BUCKLE</h3>
+          <p class="cat-spec">Classic pin-buckle · adjustable, 5 holes</p>
+          <div class="cat-card-foot">
+            <span class="cat-price">$72</span>
+            <button type="button" class="quick-add" data-action="add-to-cart">Add to cart</button>
+          </div>
+        </div>
+      </article>
+      <!-- END category:buckle -->
+
+      <!-- START category:snap-lock -->
+      <article class="cat-card cat-card--wide" data-category="snap-lock" data-material="leather-steel" data-product-id="rawx-cuff-snaplock-004" data-name="Snap-Lock Strap" data-price="58">
+        <div class="cat-card-media">
+          <img src="assets/snaplock-flatlay.jpg" alt="RAWX snap-lock connector strap, tan leather" class="cat-img cat-img--base">
+          <img src="assets/snaplock-macro.jpg" alt="" class="cat-img cat-img--hover" aria-hidden="true">
+        </div>
+        <div class="cat-card-frame"></div>
+        <div class="cat-card-body">
+          <span class="cat-index">04</span>
+          <h3 class="cat-name">SNAP-LOCK</h3>
+          <p class="cat-spec">Quick-release snap · modular, links to any O-ring</p>
+          <div class="cat-card-foot">
+            <span class="cat-price">$58</span>
+            <button type="button" class="quick-add" data-action="add-to-cart">Add to cart</button>
+          </div>
+        </div>
+      </article>
+      <!-- END category:snap-lock -->
+
+      <!-- START category:studded -->
+      <article class="cat-card cat-card--small" data-category="studded" data-material="leather-steel" data-product-id="rawx-cuff-studded-002" data-name="Studded Cuff" data-price="64">
+        <div class="cat-card-media">
+          <img src="assets/family-flatlay.jpg" alt="RAWX studded cuff, three rivets" class="cat-img cat-img--base cat-img--pan">
+          <img src="assets/family-flatlay.jpg" alt="" class="cat-img cat-img--hover cat-img--pan-hover" aria-hidden="true">
+        </div>
+        <div class="cat-card-frame"></div>
+        <div class="cat-card-body">
+          <span class="cat-index">02</span>
+          <h3 class="cat-name">STUDDED</h3>
+          <p class="cat-spec">Triple flat-head rivet row · flush finish</p>
+          <div class="cat-card-foot">
+            <span class="cat-price">$64</span>
+            <button type="button" class="quick-add" data-action="add-to-cart">Add to cart</button>
+          </div>
+        </div>
+      </article>
+      <!-- END category:studded -->
+
+      <!-- START category:fobs -->
+      <article class="cat-card cat-card--small" data-category="fobs" data-material="leather-steel" data-product-id="rawx-fob-clip-006" data-name="Key Fob" data-price="38">
+        <div class="cat-card-media">
+          <img src="assets/fobs-flatlay.jpg" alt="RAWX leather key fobs, three colorways" class="cat-img cat-img--base">
+          <img src="assets/fobs-flatlay.jpg" alt="" class="cat-img cat-img--hover cat-img--pan-hover" aria-hidden="true">
+        </div>
+        <div class="cat-card-frame"></div>
+        <div class="cat-card-body">
+          <span class="cat-index">06</span>
+          <h3 class="cat-name">FOBS</h3>
+          <p class="cat-spec">Clip-on companion piece · attaches to any strap</p>
+          <div class="cat-card-foot">
+            <span class="cat-price">$38</span>
+            <button type="button" class="quick-add" data-action="add-to-cart">Add to cart</button>
+          </div>
+        </div>
+      </article>
+      <!-- END category:fobs -->
+      <!-- {% endfor %} -->
+
+    </div>
+
+    <p class="filter-empty" id="filterEmpty" hidden>Nothing in this material yet — try "All".</p>
+  </section>
+
+  <!-- ============================================================
+       RESTOCK / NEW ARRIVALS — {% section 'new-arrivals' %}
+       Liquid: {% for product in collections.new-arrivals.products %}
+       Freshly landed hardware drop. Vibrant "NEW" treatment layered
+       on top of the core dark palette via --volt / --flare tokens.
+       ============================================================ -->
+  <section class="restock-section" id="restock">
+    <div class="restock-glow" aria-hidden="true"></div>
+    <div class="section-head">
+      <h2 class="section-title">New Drop <span class="new-flag">NEW</span></h2>
+      <p class="section-note">04 / RESTOCKED HARDWARE — 16 pieces, just landed from the Dhaka floor</p>
+    </div>
+
+    <div class="restock-grid">
+      <!-- {% for product in collections.new-arrivals.products %} -->
+
+      <article class="vault-card" data-category="restock" data-material="leather-steel" data-product-id="rawx-new-iron-rust" data-name="Iron &amp; Rust Cuff" data-price="84">
+        <span class="vault-badge">NEW</span>
+        <div class="vault-media"><img src="assets/new/iron-rust-cuff.png" alt="Iron &amp; Rust engraved tan leather cuff with blackened steel toggle clasp" loading="lazy"></div>
+        <div class="vault-body">
+          <h3 class="vault-name">IRON &amp; RUST</h3>
+          <p class="vault-spec">Deep-stamp tan leather · blackened steel toggle · 0.75" · CTBX141</p>
+          <div class="vault-foot"><span class="vault-price">$84</span><button type="button" class="quick-add" data-action="add-to-cart">Add to cart</button></div>
+        </div>
+      </article>
+
+      <article class="vault-card" data-category="restock" data-material="leather-steel" data-product-id="rawx-new-olive-stitch" data-name="Olive Stitch Cuff — CTBX048-1" data-price="68">
+        <span class="vault-badge">NEW</span>
+        <div class="vault-media"><img src="assets/new/olive-stitch-ctbx048-1.png" alt="Olive green leather cuff with yellow contrast stitching and brushed steel clasp" loading="lazy"></div>
+        <div class="vault-body">
+          <h3 class="vault-name">OLIVE STITCH</h3>
+          <p class="vault-spec">Olive leather · double yellow stitch · brushed steel clasp · CTBX048-1</p>
+          <div class="vault-foot"><span class="vault-price">$68</span><button type="button" class="quick-add" data-action="add-to-cart">Add to cart</button></div>
+        </div>
+      </article>
+
+      <article class="vault-card vault-card--tall" data-category="restock" data-material="leather-steel" data-product-id="rawx-new-wood-core" data-name="RAWX Brand Wood-Core Cuff" data-price="96">
+        <span class="vault-badge vault-badge--flare">LIMITED</span>
+        <div class="vault-media"><img src="assets/new/rawx-wood-core-cuff.png" alt="RAWX Brand wood-core cuff with raw-edge tan leather and hand-forged buckle" loading="lazy"></div>
+        <div class="vault-body">
+          <h3 class="vault-name">WOOD-CORE</h3>
+          <p class="vault-spec">Raw-edge leather over turned wood core · hand-forged buckle · riveted straps</p>
+          <div class="vault-foot"><span class="vault-price">$96</span><button type="button" class="quick-add" data-action="add-to-cart">Add to cart</button></div>
+        </div>
+      </article>
+
+      <article class="vault-card" data-category="restock" data-material="leather" data-product-id="rawx-new-cognac-magnetic" data-name="Cognac Magnetic-Clasp Band" data-price="74">
+        <span class="vault-badge">NEW</span>
+        <div class="vault-media"><img src="assets/new/cognac-magnetic-clasp.png" alt="Cognac leather band with brushed steel magnetic clasp" loading="lazy"></div>
+        <div class="vault-body">
+          <h3 class="vault-name">COGNAC MAGNETIC</h3>
+          <p class="vault-spec">Cognac leather · cream double-stitch · brushed steel magnetic clasp</p>
+          <div class="vault-foot"><span class="vault-price">$74</span><button type="button" class="quick-add" data-action="add-to-cart">Add to cart</button></div>
+        </div>
+      </article>
+
+      <article class="vault-card" data-category="restock" data-material="leather-steel" data-product-id="rawx-new-industry-supply" data-name="Industry Supply Co. O-Ring Strap" data-price="66">
+        <span class="vault-badge">NEW</span>
+        <div class="vault-media"><img src="assets/new/industry-supply-oring.png" alt="Industry Supply Co embossed tan leather strap with steel O-ring" loading="lazy"></div>
+        <div class="vault-body">
+          <h3 class="vault-name">INDUSTRY SUPPLY CO.</h3>
+          <p class="vault-spec">Tan leather · crossed-tools deep-stamp · welded steel O-ring</p>
+          <div class="vault-foot"><span class="vault-price">$66</span><button type="button" class="quick-add" data-action="add-to-cart">Add to cart</button></div>
+        </div>
+      </article>
+
+      <article class="vault-card" data-category="restock" data-material="leather-steel" data-product-id="rawx-new-blackout-ctbx062" data-name="Blackout Leather Band — CTBX062" data-price="70">
+        <span class="vault-badge">NEW</span>
+        <div class="vault-media"><img src="assets/new/blackout-ctbx062.png" alt="Black leather band with brushed steel clasp engraved CTBX062" loading="lazy"></div>
+        <div class="vault-body">
+          <h3 class="vault-name">BLACKOUT</h3>
+          <p class="vault-spec">Full-grain black leather · brushed steel clasp · CTBX062</p>
+          <div class="vault-foot"><span class="vault-price">$70</span><button type="button" class="quick-add" data-action="add-to-cart">Add to cart</button></div>
+        </div>
+      </article>
+
+      <article class="vault-card" data-category="restock" data-material="leather-brass" data-product-id="rawx-new-burgundy-gold" data-name="Burgundy Gold-Clasp Cuff" data-price="88">
+        <span class="vault-badge vault-badge--flare">LIMITED</span>
+        <div class="vault-media"><img src="assets/new/burgundy-gold-clasp.png" alt="Burgundy leather cuff with polished gold clasp" loading="lazy"></div>
+        <div class="vault-body">
+          <h3 class="vault-name">BURGUNDY GOLD</h3>
+          <p class="vault-spec">Burgundy patent leather · polished gold-plate clasp</p>
+          <div class="vault-foot"><span class="vault-price">$88</span><button type="button" class="quick-add" data-action="add-to-cart">Add to cart</button></div>
+        </div>
+      </article>
+
+      <article class="vault-card" data-category="restock" data-material="leather-steel" data-product-id="rawx-new-braided-steel-lock" data-name="Braided Steel-Lock — CTBX057-3" data-price="72">
+        <span class="vault-badge">NEW</span>
+        <div class="vault-media"><img src="assets/new/braided-steel-lock-ctbx057-3.png" alt="Black braided leather bracelet worn on wrist with stainless steel lock clasp" loading="lazy"></div>
+        <div class="vault-body">
+          <h3 class="vault-name">BRAIDED STEEL-LOCK</h3>
+          <p class="vault-spec">Tight-braid black leather · stainless steel clasp · CTBX057-3</p>
+          <div class="vault-foot"><span class="vault-price">$72</span><button type="button" class="quick-add" data-action="add-to-cart">Add to cart</button></div>
+        </div>
+      </article>
+
+      <article class="vault-card vault-card--tall" data-category="restock" data-material="leather-steel" data-product-id="rawx-new-geo-buckle" data-name="RAWX Geo-Buckle Cuff — Burgundy" data-price="98">
+        <span class="vault-badge vault-badge--flare">LIMITED</span>
+        <div class="vault-media"><img src="assets/new/rawx-geo-buckle-burgundy.png" alt="Burgundy leather cuff with sculptural geometric steel RAWX buckle" loading="lazy"></div>
+        <div class="vault-body">
+          <h3 class="vault-name">GEO-BUCKLE</h3>
+          <p class="vault-spec">Burgundy leather · sculptural faceted steel buckle · riveted ends</p>
+          <div class="vault-foot"><span class="vault-price">$98</span><button type="button" class="quick-add" data-action="add-to-cart">Add to cart</button></div>
+        </div>
+      </article>
+
+      <article class="vault-card" data-category="restock" data-material="leather-brass" data-product-id="rawx-new-slate-pebble" data-name="Slate Pebble-Grain Cuff" data-price="80">
+        <span class="vault-badge">NEW</span>
+        <div class="vault-media"><img src="assets/new/slate-pebble-cuff.png" alt="Slate gray pebbled-grain leather cuff with polished gold clasp" loading="lazy"></div>
+        <div class="vault-body">
+          <h3 class="vault-name">SLATE PEBBLE-GRAIN</h3>
+          <p class="vault-spec">Pebbled slate-gray leather · polished gold-plate clasp</p>
+          <div class="vault-foot"><span class="vault-price">$80</span><button type="button" class="quick-add" data-action="add-to-cart">Add to cart</button></div>
+        </div>
+      </article>
+
+      <article class="vault-card" data-category="restock" data-material="leather-steel" data-product-id="rawx-new-braided-hook" data-name="Braided Hook-Clasp Band" data-price="58">
+        <span class="vault-badge">NEW</span>
+        <div class="vault-media"><img src="assets/new/braided-hook-clasp.jpg" alt="Black braided leather band with polished steel hook clasp" loading="lazy"></div>
+        <div class="vault-body">
+          <h3 class="vault-name">BRAIDED HOOK-CLASP</h3>
+          <p class="vault-spec">Thick-braid black leather · polished steel hook closure</p>
+          <div class="vault-foot"><span class="vault-price">$58</span><button type="button" class="quick-add" data-action="add-to-cart">Add to cart</button></div>
+        </div>
+      </article>
+
+      <article class="vault-card" data-category="restock" data-material="leather-brass" data-product-id="rawx-new-indigo-pebble" data-name="Indigo Pebble-Grain Cuff" data-price="80">
+        <span class="vault-badge">NEW</span>
+        <div class="vault-media"><img src="assets/new/indigo-pebble-cuff.png" alt="Indigo blue pebbled-grain leather cuff with polished gold clasp" loading="lazy"></div>
+        <div class="vault-body">
+          <h3 class="vault-name">INDIGO PEBBLE-GRAIN</h3>
+          <p class="vault-spec">Pebbled indigo-blue leather · polished gold-plate clasp</p>
+          <div class="vault-foot"><span class="vault-price">$80</span><button type="button" class="quick-add" data-action="add-to-cart">Add to cart</button></div>
+        </div>
+      </article>
+
+      <article class="vault-card" data-category="restock" data-material="leather-steel" data-product-id="rawx-new-double-braid-ring" data-name="Double-Braid Ring Cuff" data-price="64">
+        <span class="vault-badge">NEW</span>
+        <div class="vault-media"><img src="assets/new/double-braid-ring-cuff.jpg" alt="Black double-braid leather bracelet with textured steel ring accents" loading="lazy"></div>
+        <div class="vault-body">
+          <h3 class="vault-name">DOUBLE-BRAID RING</h3>
+          <p class="vault-spec">Twin-braid black leather · textured steel ring dividers</p>
+          <div class="vault-foot"><span class="vault-price">$64</span><button type="button" class="quick-add" data-action="add-to-cart">Add to cart</button></div>
+        </div>
+      </article>
+
+      <article class="vault-card" data-category="restock" data-material="leather-steel" data-product-id="rawx-new-dual-strand" data-name="Dual-Strand Leather Band" data-price="56">
+        <span class="vault-badge">NEW</span>
+        <div class="vault-media"><img src="assets/new/dual-strand-band.jpg" alt="Black dual-strand leather band with brushed steel clasp" loading="lazy"></div>
+        <div class="vault-body">
+          <h3 class="vault-name">DUAL-STRAND</h3>
+          <p class="vault-spec">Twin-strand smooth black leather · brushed steel clasp</p>
+          <div class="vault-foot"><span class="vault-price">$56</span><button type="button" class="quick-add" data-action="add-to-cart">Add to cart</button></div>
+        </div>
+      </article>
+
+      <article class="vault-card" data-category="restock" data-material="leather-steel" data-product-id="rawx-new-chain-link" data-name="Chain-Link Braided Cuff" data-price="76">
+        <span class="vault-badge vault-badge--flare">LIMITED</span>
+        <div class="vault-media"><img src="assets/new/chain-link-braided-cuff.jpg" alt="Black braided leather bracelet with bike-chain style steel link centerpiece" loading="lazy"></div>
+        <div class="vault-body">
+          <h3 class="vault-name">CHAIN-LINK</h3>
+          <p class="vault-spec">Braided black leather · articulated chain-link steel centerpiece</p>
+          <div class="vault-foot"><span class="vault-price">$76</span><button type="button" class="quick-add" data-action="add-to-cart">Add to cart</button></div>
+        </div>
+      </article>
+
+      <article class="vault-card" data-category="restock" data-material="leather" data-product-id="rawx-new-blackout-dual" data-name="Blackout Dual-Strand Band" data-price="56">
+        <span class="vault-badge">NEW</span>
+        <div class="vault-media"><img src="assets/new/blackout-dual-strand.jpg" alt="Matte black dual-strand leather band with matte black clasp" loading="lazy"></div>
+        <div class="vault-body">
+          <h3 class="vault-name">BLACKOUT DUAL-STRAND</h3>
+          <p class="vault-spec">Matte black twin-strand leather · matte black low-profile clasp</p>
+          <div class="vault-foot"><span class="vault-price">$56</span><button type="button" class="quick-add" data-action="add-to-cart">Add to cart</button></div>
+        </div>
+      </article>
+
+      <!-- {% endfor %} -->
+    </div>
+
+    <div class="restock-guide">
+      <img src="assets/new/style-hardware-guide.png" alt="RAWX bracelet style and hole-size reference guide, Styles 1 through 5 with clasp specs" class="restock-guide-img" loading="lazy">
+      <p class="restock-guide-caption">// HARDWARE REFERENCE — every clasp above maps to one of these five core fittings, so straps and hardware swap freely across the New Drop.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       EDITORIAL STRIP — static narrative band, no dynamic content
+       ============================================================ -->
+  <section class="editorial-strip" aria-hidden="false">
+    <figure class="editorial-panel">
+      <img src="assets/buckle-macro.jpg" alt="Macro detail of RAWX buckle and snap hardware">
+    </figure>
+    <div class="editorial-copy">
+      <p class="eyebrow">// THE MECHANISM</p>
+      <h2 class="editorial-title">ENGINEERED<br>TO CONNECT</h2>
+      <p class="editorial-body">Every RAWX strap shares one hardware language. An O-ring on one piece meets a snap-lock on another — swap a cuff for a fob, a buckle for a connector, without ever touching a tool. The same logic scales up: the Edge Collection runs on the identical fittings.</p>
+    </div>
+    <figure class="editorial-panel">
+      <img src="assets/snaplock-macro.jpg" alt="Macro detail of RAWX snap-lock hardware on leather">
+    </figure>
+  </section>
+
+  <!-- ============================================================
+       MATERIAL COLLECTION BLOCK — {% section 'colorway-collection' %}
+       Liquid: {% for product in collections.embossed-colorways.products limit: 3 %}
+       Hover-expanding filmstrip carousel
+       ============================================================ -->
+  <section class="collection" id="colorways">
+    <div class="section-head">
+      <h2 class="section-title">Colorways</h2>
+      <p class="section-note">02 / EMBOSSED BRUTALIS LINE — hover to expand</p>
+    </div>
+
+    <div class="filmstrip" data-collection="embossed-brutalis">
+
+      <!-- {% for product in collections.embossed-colorways.products limit: 3 %} -->
+      <div class="film-frame" data-product-id="rawx-cuff-embossed-red" data-material="patent-leather" data-category="embossed" data-name="Brutalis Cuff — Red Patent" data-price="92">
+        <img src="assets/embossed-stack.png" alt="RAWX Brutalis cuff — red patent leather" class="film-img">
+        <div class="film-tag">
+          <span class="film-tag-name">RED PATENT</span>
+          <span class="film-tag-spec">DEEP-STAMP · SILVER BUCKLE · $92</span>
+          <button type="button" class="quick-add quick-add--film" data-action="add-to-cart">Add to cart</button>
+        </div>
+      </div>
+
+      <div class="film-frame" data-product-id="rawx-cuff-embossed-collection" data-material="mixed-leather" data-category="embossed" data-name="Brutalis Cuff — Full Lineup" data-price="86">
+        <img src="assets/embossed-collection.jpg" alt="RAWX Brutalis cuff collection — full colorway lineup" class="film-img">
+        <div class="film-tag">
+          <span class="film-tag-name">FULL LINEUP</span>
+          <span class="film-tag-spec">5 COLORWAYS · MIX &amp; STACK · $86</span>
+          <button type="button" class="quick-add quick-add--film" data-action="add-to-cart">Add to cart</button>
+        </div>
+      </div>
+
+      <div class="film-frame" data-product-id="rawx-cuff-embossed-burgundy" data-material="leather-brass" data-category="embossed" data-name="Brutalis Cuff — Burgundy Brass" data-price="94">
+        <img src="assets/buckle-flatlay.jpg" alt="RAWX Brutalis cuff — burgundy leather, brass hardware" class="film-img">
+        <div class="film-tag">
+          <span class="film-tag-name">BURGUNDY BRASS</span>
+          <span class="film-tag-spec">GOLD-PLATE HARDWARE · $94</span>
+          <button type="button" class="quick-add quick-add--film" data-action="add-to-cart">Add to cart</button>
+        </div>
+      </div>
+      <!-- {% endfor %} -->
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       EDGE COLLECTION — {% section 'edge-collection-teaser' %}
+       Liquid: {% for product in collections.edge-collection.products limit: 4 %}
+       Cross-sell / next-drop teaser. Not yet sellable on this page —
+       routes to the waitlist form below rather than a cart action.
+       ============================================================ -->
+  <section class="edge-section" id="edge">
+    <div class="section-head">
+      <h2 class="section-title">The Edge Collection</h2>
+      <p class="section-note">03 / SAME HARDWARE, PAST THE WRIST — early access, not yet in cart</p>
+    </div>
+
+    <p class="edge-intro">Collarbone pieces and dual-point thigh harnesses, cut from the same offcut stock and finished with the same O-rings, snaps, and buckles as the bracelets above. Layer a harness under a blazer or raw denim, or let it be the whole outfit — the hardware carries either way.</p>
+
+    <div class="edge-grid">
+      <!-- {% for product in collections.edge-collection.products limit: 4 %} -->
+      <article class="edge-card edge-card--hero" data-product-id="rawx-edge-harness-001" data-category="harness" data-material="leather-steel">
+        <img src="assets/edge-hero.png" alt="RAWX Y-harness, red patent leather, steel O-rings" class="edge-img">
+        <div class="edge-card-body">
+          <span class="edge-index">EDGE / 01</span>
+          <h3 class="edge-name">Y-HARNESS</h3>
+          <p class="edge-spec">Full-body O-ring frame · adjustable at four points · matching choker</p>
+        </div>
+      </article>
+
+      <article class="edge-card" data-product-id="rawx-edge-garter-002" data-category="garter" data-material="leather-brass">
+        <img src="assets/edge-worn-01.jpg" alt="RAWX minimal garter, tan leather, brass O-ring and buckle" class="edge-img">
+        <div class="edge-card-body">
+          <span class="edge-index">EDGE / 02</span>
+          <h3 class="edge-name">GARTER — TAN BRASS</h3>
+          <p class="edge-spec">Dual-point thigh anchor · brass O-ring connector</p>
+        </div>
+      </article>
+
+      <article class="edge-card" data-product-id="rawx-edge-garter-003" data-category="garter" data-material="leather-brass">
+        <img src="assets/edge-worn-02.jpg" alt="RAWX minimal garter, black leather, brass hardware" class="edge-img">
+        <div class="edge-card-body">
+          <span class="edge-index">EDGE / 03</span>
+          <h3 class="edge-name">GARTER — BLACKOUT</h3>
+          <p class="edge-spec">Low-profile waist strap · single leg loop</p>
+        </div>
+      </article>
+
+      <article class="edge-card" data-product-id="rawx-edge-detail-004" data-category="garter" data-material="leather-steel">
+        <img src="assets/edge-detail-01.jpg" alt="RAWX garter hardware detail, snap closure on leg strap" class="edge-img">
+        <div class="edge-card-body">
+          <span class="edge-index">EDGE / 04</span>
+          <h3 class="edge-name">HARDWARE DETAIL</h3>
+          <p class="edge-spec">Same snap system as the bracelet line, scaled up</p>
+        </div>
+      </article>
+      <!-- {% endfor %} -->
+    </div>
+
+    <div class="edge-diagram">
+      <img src="assets/edge-diagram.jpg" alt="RAWX basic harness construction diagram, 24 x 18 x 12" class="edge-diagram-img">
+      <p class="edge-diagram-caption">// CONSTRUCTION SPEC — every harness starts as this diagram before it touches leather.</p>
+    </div>
+
+    <a href="#waitlist" class="edge-cta">
+      <span>Get early access to the drop</span>
+      <span class="hero-cta-arrow" aria-hidden="true">↓</span>
+    </a>
+  </section>
+
+  <!-- ============================================================
+       WAITLIST — {% section 'edge-waitlist' %}
+       Simple email capture. Posts nowhere in this static build; JS
+       shows a confirmation toast and is the hook point for wiring
+       to a Make.com → Google Sheets / ESP pipeline.
+       ============================================================ -->
+  <section class="waitlist-section" id="waitlist">
+    <div class="waitlist-inner">
+      <p class="eyebrow">// JOIN THE FIRST DROP</p>
+      <h2 class="waitlist-title">EDGE COLLECTION<br>EARLY ACCESS</h2>
+      <p class="waitlist-body">First access, before the subdomain goes public. No spam — one email when the drop opens.</p>
+      <form class="waitlist-form" id="waitlistForm">
+        <label for="waitlistEmail" class="visually-hidden">Email address</label>
+        <input type="email" id="waitlistEmail" name="email" class="waitlist-input" placeholder="you@email.com" required>
+        <button type="submit" class="waitlist-submit">Notify me</button>
+      </form>
+      <p class="waitlist-note" id="waitlistNote" aria-live="polite"></p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================================
+     CART DRAWER — client-side only, cart state kept in localStorage
+     with an in-memory fallback. Dispatches rawx:cart-updated for any
+     external listener (analytics, Make.com trigger, etc).
+     ============================================================ -->
+<div class="cart-overlay" id="cartOverlay" hidden></div>
+<aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Shopping cart" hidden>
+  <div class="cart-drawer-head">
+    <h2 class="cart-drawer-title">Cart</h2>
+    <button type="button" class="cart-close" id="cartClose" aria-label="Close cart">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <p class="cart-empty" id="cartEmpty">Cart's empty — add a piece from the catalog.</p>
+  </div>
+  <div class="cart-drawer-foot">
+    <div class="cart-subtotal-row">
+      <span>Subtotal</span>
+      <span id="cartSubtotal">$0</span>
+    </div>
+    <a href="#" class="cart-checkout">Checkout</a>
+    <p class="cart-note">Shipping and taxes calculated at checkout.</p>
+  </div>
+</aside>
+
+<!-- ============================================================
+     TOAST — shared confirmation for add-to-cart / waitlist signup
+     ============================================================ -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="site-foot">
+  <div class="site-foot-main">
+    <span class="wordmark wordmark--small">RAW<span class="wordmark-x">X</span></span>
+    <p class="site-foot-note">MODULAR HARDWARE SYSTEM · CUT FROM THE OFFCUT · DHAKA, BANGLADESH</p>
+  </div>
+  <nav class="site-foot-nav">
+    <a href="#grid" class="site-nav-link">Bracelets</a>
+    <a href="#edge" class="site-nav-link">Edge Collection</a>
+    <a href="#waitlist" class="site-nav-link">Waitlist</a>
+  </nav>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
